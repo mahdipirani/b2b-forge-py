@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2B Extension Forge — شبیه‌ساز ساخت اکستنشن فروشنده</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ====================== HEADER ====================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 5.5L9 11l-2-2-3.5 3.5a4 4 0 0 0 5.5 5.5l3.5-3.5-2-2 5.5-5.5z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">B2B <span class="text-primary">Extension Forge</span></div>
+          <div class="brand-subtitle">شبیه‌ساز ساخت اکستنشن فروشنده</div>
+        </div>
+      </div>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="marketplace">مارکت‌پلیس اکستنشن</button>
+        <button class="tab" data-tab="custom">ساخت اکستنشن سفارشی</button>
+        <button class="tab" data-tab="mine">
+          اکستنشن‌های من
+          <span class="badge-mini" id="installed-count" hidden>0</span>
+        </button>
+        <button class="tab" data-tab="panel">پنل فروشنده</button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-pill"><span class="status-dot"></span> سرویس آنلاین</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================== MAIN ====================== -->
+  <main class="app-main">
+
+    <!-- ===== TAB: MARKETPLACE ===== -->
+    <section class="tab-panel active" id="panel-marketplace">
+      <div class="hero">
+        <div>
+          <div class="pill pill-primary"><span class="dot"></span> کاتالوگ اکستنشن‌های B2B</div>
+          <h2 class="hero-title">اکستنشن‌های آماده برای فروشنده‌های مارکت‌پلیس شما</h2>
+          <p class="hero-sub">هر اکستنشن با یک کلیک ساخته، بسته‌بندی و نصب می‌شود. شامل سورس‌کد کامل، manifest و فایل‌های آماده انتشار.</p>
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
+
+      <div class="filters">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="search-input" placeholder="جست‌وجو در اکستنشن‌ها… مثلاً قیمت، تصویری، RFQ" />
+        </div>
+        <div class="type-toggle">
+          <button class="tt-btn active" data-type="all">همه</button>
+          <button class="tt-btn" data-type="seller-extension">اکستنشن مرورگر</button>
+          <button class="tt-btn" data-type="seller-panel">ابزار پنل</button>
+        </div>
+      </div>
+
+      <div class="category-bar" id="category-bar"></div>
+
+      <div class="section-head" id="mvp-head" hidden>
+        <h3>پیشنهاد MVP (نسخه اولیه)</h3>
+        <span class="section-sub">— ۶ اولویت شروع سریع</span>
+      </div>
+      <div class="grid-cards" id="mvp-grid"></div>
+
+      <div class="section-head">
+        <h3 id="list-title">تمام اکستنشن‌ها</h3>
+        <span class="section-sub"><span id="list-count">0</span> مورد</span>
+      </div>
+      <div class="grid-cards" id="all-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        موردی یافت نشد — جست‌وجو را تغییر دهید.
+      </div>
+    </section>
+
+    <!-- ===== TAB: CUSTOM BUILDER ===== -->
+    <section class="tab-panel" id="panel-custom">
+      <div class="hero hero-purple">
+        <div class="hero-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 21 9-9"/><path d="M12 12a3 3 0 1 1 4.24-4.24A3 3 0 0 1 12 12Z"/><path d="m16 16 4-4"/><path d="m21 3-3 3"/><path d="M14 13 8 7"/></svg>
+        </div>
+        <div>
+          <div class="pill pill-purple"><span class="dot"></span> حالت ساخت سفارشی</div>
+          <h2 class="hero-title">اکستنشن دلخواهتان را توصیف کنید</h2>
+          <p class="hero-sub">نام و توضیح بنویسید، نوع اکستنشن و پرمیشن‌ها را انتخاب کنید. شبیه‌ساز ما manifest.json، فایل‌های اولیه و فرآیند بیلد را برایتان تولید می‌کند.</p>
+        </div>
+      </div>
+
+      <div class="custom-grid">
+        <div class="card card-form">
+          <div class="form-row">
+            <label for="ext-name">نام اکستنشن</label>
+            <input type="text" id="ext-name" placeholder="مثلاً: تحلیل‌گر قیمت رقبا" />
+          </div>
+          <div class="form-row">
+            <label for="ext-desc">توضیحات و نیازمندی‌ها</label>
+            <textarea id="ext-desc" rows="6" placeholder="اکستنسی که می‌خواهم چیست؟ مثلاً: هر روز قیمت ۵ رقیب برتر را چک کن و در صورت افت بیش از ۱۰٪ به من هشدار بده و نمودار ۳۰ روزه نشان بده."></textarea>
+            <p class="form-hint">هرچه جزئیات بیشتر باشد، اکستنشن نهایی دقیق‌تر خواهد بود.</p>
+          </div>
+          <div class="form-row">
+            <label>نوع ابزار</label>
+            <div class="type-cards">
+              <button class="type-card active" data-ctype="seller-extension">
+                <div class="tc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9h-3V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14l4-4h5v-3h7a2 2 0 0 1 2 2v6h-9v-3"/></svg></div>
+                <div><div class="tc-title">اکستنشن مرورگر</div><div class="tc-desc">نصب روی Chrome — دسترسی مستقیم فروشنده</div></div>
+              </button>
+              <button class="type-card" data-ctype="seller-panel">
+                <div class="tc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                <div><div class="tc-title">ابزار پنل فروشنده</div><div class="tc-desc">داخلی — در داشبورد شما ادغام می‌شود</div></div>
+              </button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>پرمیشن‌های موردنیاز</label>
+            <div class="perm-grid" id="perm-grid"></div>
+          </div>
+          <div class="form-row form-actions">
+            <div class="perm-hint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span>با زدن دکمه، شبیه‌ساز بیلد آغاز می‌شود.</span>
+            </div>
+            <div class="form-actions-right">
+              <button class="btn btn-ghost" id="clear-btn">پاک کردن</button>
+              <button class="btn btn-primary" id="submit-custom">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 21 9-9"/><path d="M12 12a3 3 0 1 1 4.24-4.24A3 3 0 0 1 12 12Z"/><path d="m16 16 4-4"/></svg>
+                ساخت این اکستنشن
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-samples">
+          <div class="samples-head">
+            <h3>نمونه‌های آماده</h3>
+            <span class="badge-mini static" id="sample-count">0 نمونه</span>
+          </div>
+          <p class="samples-sub">روی هر نمونه کلیک کنید تا فرم با توضیحات و پرمیشن‌های مرتبط پر شود.</p>
+          <div class="samples-list" id="samples-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: MY EXTENSIONS ===== -->
+    <section class="tab-panel" id="panel-mine">
+      <div class="mine-head">
+        <div>
+          <h2 class="section-title">اکستنشن‌های نصب‌شده</h2>
+          <p class="section-sub">مجموعه ابزارهای فعال فروشنده — قابل حذف یا به‌روزرسانی.</p>
+        </div>
+        <div class="mine-actions">
+          <span class="badge-mini bg-orange" id="mine-count-ext">۰ اکستنشن</span>
+          <span class="badge-mini bg-blue" id="mine-count-tool">۰ ابزار</span>
+          <button class="btn btn-ghost" id="mine-reset">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            ریست
+          </button>
+        </div>
+      </div>
+      <div class="grid-cards" id="mine-grid"></div>
+      <div class="empty-state" id="mine-empty" hidden>
+        <div class="empty-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <h3>هنوز اکستنشنی نصب نکرده‌اید</h3>
+        <p>از مارکت‌پلیس یک اکستنشن را «بسازید و نصب کنید» یا یک اکستنشن سفارشی توصیف کنید.</p>
+      </div>
+    </section>
+
+    <!-- ===== TAB: SELLER PANEL ===== -->
+    <section class="tab-panel" id="panel-seller">
+      <div class="seller-grid">
+        <aside class="seller-side">
+          <div class="seller-brand">
+            <div class="seller-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7L12 3l10 4-10 4-10-4z"/><path d="m2 7 10 4 10-4M2 17l10 4 10-4M2 12l10 4 10-4"/></svg></div>
+            <div><div class="sb-name">پنل فروشنده</div><div class="sb-sub">شرکت آلفا تجارت</div></div>
+          </div>
+          <nav class="seller-nav" id="seller-nav"></nav>
+          <div class="seller-tools">
+            <div class="st-head">
+              <h4>ابزارهای داخلی</h4>
+              <span class="badge-mini static" id="seller-tools-count">0/0</span>
+            </div>
+            <div class="st-list" id="seller-tools-list"></div>
+          </div>
+        </aside>
+
+        <div class="seller-main">
+          <div class="stat-cards" id="stat-cards"></div>
+
+          <div class="seller-charts">
+            <div class="card card-chart">
+              <div class="chart-head">
+                <div><h3>نمودار فروش ۳۰ روزه</h3><p class="section-sub">روزانه — هم‌راه با میانگین متحرک ۷ روزه</p></div>
+                <span class="badge-mini bg-orange">۳۰ روز</span>
+              </div>
+              <div class="bar-chart" id="bar-chart-30"></div>
+            </div>
+            <div class="card card-topproducts">
+              <div class="chart-head"><h3>محصولات پرفروش</h3><span class="badge-mini static">۳ روزه</span></div>
+              <div class="top-list" id="top-products"></div>
+            </div>
+          </div>
+
+          <div class="seller-row">
+            <div class="card card-orders">
+              <div class="card-head"><h3>آخرین سفارش‌ها</h3><button class="btn btn-ghost btn-xs">همه</button></div>
+              <div id="orders-list"></div>
+            </div>
+            <div class="card card-alerts">
+              <div class="card-head"><h3>هشدارها و یادآوری</h3><span class="badge-mini bg-amber"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> ۴</span></div>
+              <div id="alerts-list"></div>
+            </div>
+          </div>
+
+          <div class="card card-suggested">
+            <div class="card-head">
+              <div><h3>ابزارهای پیشنهادی برای این پنل</h3><p class="section-sub">ابزارهای داخلی که می‌توانید بسازید و به این داشبورد اضافه کنید</p></div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div class="suggested-grid" id="suggested-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>B2B Extension Forge — شبیه‌ساز ساخت اکستنشن و ابزار فروشنده B2B</span>
+      <span class="footer-sub">تمام فایل‌ها و فرآیندهای بیلد شبیه‌سازی شده‌اند · هیچ داده واقعی پردازش نمی‌شود</span>
+    </div>
+  </footer>
+
+  <!-- ====================== MODAL: BUILD SIMULATOR ====================== -->
+  <div class="modal-backdrop" id="build-modal" hidden>
+    <div class="modal modal-build">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <div class="modal-icon" id="build-modal-icon"></div>
+          <div>
+            <div class="modal-title" id="build-title">در حال آماده‌سازی…</div>
+            <div class="modal-sub" id="build-sub">Connecting to forge service…</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="build-close" aria-label="بستن">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-info">
+          <span id="progress-label">آماده…</span>
+          <span class="progress-num" id="progress-num">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div class="build-tabs">
+        <button class="bt-btn active" data-btab="terminal">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+          ترمینال بیلد
+        </button>
+        <button class="bt-btn" data-btab="files">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+          فایل‌های تولیدشده
+        </button>
+        <button class="bt-btn" data-btab="code">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          کد
+        </button>
+
+        <div class="build-panels">
+          <div class="bt-panel active" id="bt-terminal">
+            <div class="terminal" id="terminal"></div>
+            <div class="step-chips" id="step-chips"></div>
+          </div>
+          <div class="bt-panel" id="bt-files">
+            <div class="file-tree" id="file-tree"></div>
+          </div>
+          <div class="bt-panel" id="bt-code">
+            <div class="code-view">
+              <div class="code-file-name" id="code-file-name"># manifest.json</div>
+              <pre id="code-block"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <div class="modal-foot-left" id="modal-foot-left">
+          <svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+          <span>در حال بیلد… لطفاً صبر کنید</span>
+        </div>
+        <div class="modal-foot-right">
+          <button class="btn btn-ghost btn-sm" id="build-download" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            دانلود بسته
+          </button>
+          <button class="btn btn-primary btn-sm" id="build-install" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.801 12A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+            نصب اکستنشن
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== MODAL: LIVE PREVIEW ====================== -->
+  <div class="modal-backdrop" id="preview-modal" hidden>
+    <div class="modal modal-preview">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <div class="modal-icon" id="preview-icon"></div>
+          <div>
+            <div class="modal-title" id="preview-title">پیش‌نمایش زنده</div>
+            <div class="modal-sub" id="preview-sub">اکستنشن مرورگر — شبیه‌سازی پاپ‌آپ و تزریق صفحه</div>
+          </div>
+        </div>
+        <div class="modal-head-right">
+          <div class="device-switch">
+            <button data-device="desktop" class="ds-btn active"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button>
+            <button data-device="tablet" class="ds-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="12" x2="12" y1="18" y2="18"/></svg></button>
+            <button data-device="mobile" class="ds-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><line x1="12" x2="12" y1="18" y2="18"/></svg></button>
+          </div>
+          <button class="icon-btn" id="preview-close" aria-label="بستن">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-grid">
+        <aside class="preview-side">
+          <div class="ps-chrome">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 22a10 10 0 0 1 0-20v10"/></svg>
+            chrome://extensions
+          </div>
+          <div class="ps-files" id="ps-files"></div>
+          <div class="ps-info" id="ps-info"></div>
+        </aside>
+        <div class="preview-stage">
+          <div class="preview-browser" id="preview-browser">
+            <div class="pb-bar">
+              <div class="pb-dots"><span class="red"></span><span class="amber"></span><span class="green"></span></div>
+              <div class="pb-url" id="pb-url">https://www.b2b-marketplace.com/product/sku-12837</div>
+              <span class="badge-mini static" id="pb-badge">image</span>
+            </div>
+            <div class="pb-body" id="pb-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== TOAST ====================== -->
+  <div class="toast-host" id="toast-host"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

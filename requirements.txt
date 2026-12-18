@@ -1,0 +1,5 @@
+# B2B Extension Forge — Python backend dependencies
+# Any recent version of FastAPI / Uvicorn works.
+
+fastapi
+uvicorn[standard]
